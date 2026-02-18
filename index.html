@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clásico – Panel Técnico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+
+    :root {
+      --bg: #050608;
+      --card-bg: #11141a;
+      --accent: #00c853;
+      --accent-soft: rgba(0,200,83,0.12);
+      --accent-strong: #00e676;
+      --text-main: #f5f5f5;
+      --text-muted: #9ea7bb;
+      --border: #252a35;
+      --danger: #ff5252;
+
+      --group-a: #42a5f5;
+      --group-b: #ab47bc;
+      --group-c: #ff7043;
+
+      --radius-lg: 16px;
+      --shadow-soft: 0 22px 45px rgba(0,0,0,0.55);
+      --shadow-inset: inset 0 0 0 1px rgba(255,255,255,0.04);
+
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                   "Roboto", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top, #151b26 0, #050608 55%, #020308 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 16px 46px;
+    }
+
+    .logo-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6px 0 12px;
+    }
+    .logo-header img {
+      width: 520px;
+      max-width: 94%;
+      height: auto;
+      filter: drop-shadow(0 14px 28px rgba(0,0,0,0.7));
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 8px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h3 { font-size: 1.05rem; }
+
+    p {
+      margin: 4px 0 10px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0,200,83,0.18), rgba(0,200,83,0.02));
+      border: 1px solid rgba(0,200,83,0.4);
+      color: var(--accent-strong);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(0,200,83,0.12), transparent 55%),
+                  var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft), var(--shadow-inset);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.06), transparent 60%);
+      opacity: 0.4;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+    }
+
+    .card-header small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1.05fr;
+      gap: 22px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 980px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .groups-grid { grid-template-columns: 1fr; }
+    }
+
+    .group-card {
+      border-radius: 13px;
+      padding: 10px 11px 9px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.4));
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .group-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .group-label.a { color: var(--group-a); }
+    .group-label.b { color: var(--group-b); }
+    .group-label.c { color: var(--group-c); }
+
+    .group-cancha {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    ul.team-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+    }
+
+    ul.team-list li {
+      padding: 3px 0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(255,255,255,0.09);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      margin: 16px 0 6px;
+    }
+
+    .section-title span { color: var(--accent-strong); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    thead { background: rgba(255,255,255,0.03); }
+
+    th, td {
+      padding: 4px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: middle;
+    }
+
+    th {
+      font-weight: 800;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    td.label {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    input.score-input {
+      width: 44px;
+      padding: 3px 3px;
+      font-size: 0.78rem;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(1,3,8,0.85);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input.score-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(0,200,83,0.6);
+    }
+
+    .muted { color: var(--text-muted); font-size: 0.78rem; }
+
+    .standings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .standings-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .highlight { color: var(--accent-strong); font-weight: 800; }
+
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .bracket-block {
+      border-radius: 13px;
+      padding: 9px 11px 9px;
+      background: linear-gradient(140deg, rgba(255,255,255,0.04), rgba(0,0,0,0.5));
+      border: 1px solid rgba(255,255,255,0.09);
+      font-size: 0.84rem;
+    }
+
+    .bracket-block h3 { font-size: 0.95rem; margin-bottom: 4px; }
+
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .match-teams {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .team-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .team-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scores-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 82px;
+      align-items: stretch;
+    }
+
+    .scores-inline input { width: 100%; }
+
+    .label-small { font-size: 0.7rem; color: var(--text-muted); }
+
+    .champion-box {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: radial-gradient(circle at top, rgba(0,200,83,0.28), transparent 62%);
+      border: 1px solid rgba(0,200,83,0.8);
+      font-size: 0.88rem;
+    }
+
+    .champion-name {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--accent-strong);
+    }
+
+    .timers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .timers-grid { grid-template-columns: 1fr; }
+    }
+
+    .timer-card {
+      border-radius: 13px;
+      padding: 10px 11px 9px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.03), rgba(0,0,0,0.55));
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+
+    .timer-title {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .timer-display {
+      font-size: 1.8rem;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .timer-display.running { color: var(--accent-strong); }
+
+    .timer-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.75);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      border-color: rgba(0,200,83,0.85);
+      background: radial-gradient(circle at top, rgba(0,200,83,0.45), rgba(0,0,0,0.9));
+      color: #eafff3;
+    }
+
+    button.danger {
+      border-color: rgba(255,82,82,0.85);
+      color: #ffecec;
+    }
+
+    /* Temporizador por partido */
+    th.time-col { white-space: nowrap; }
+    td.time-cell { white-space: nowrap; }
+
+    .match-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,200,83,0.85);
+      background: rgba(0,0,0,0.6);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    .time-pill.running { color: var(--accent-strong); }
+    .time-pill.done { border-color: rgba(255,82,82,0.85); color: #ffb3b3; }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.75);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      padding: 0;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .icon-btn.play { border-color: rgba(0,200,83,0.65); }
+    .icon-btn.reset { border-color: rgba(255,82,82,0.75); color: #ffb3b3; }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+  
+
+/* Header logo grande (Casa Mayor) */
+.logo-header {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin: 8px 0 14px;
+}
+.logo-header img {
+  width: 420px;
+  max-width: 92%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,0.65));
+}
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="badge">
+      🎾 CLÁSICO DE LOS LUNES · Pádel Casa Mayor · ⏰ 20:30 · 12 parejas · 3 canchas · 🏆 Clasifican 6 · Puntuación: <b>2 pts</b> por victoria
+    </div>
+
+    <div class="logo-header">
+      <!-- Reemplaza el src por tu logo real (PNG/SVG) -->
+      <img src="LOGO_CASA_MAYOR.png" alt="Pádel Casa Mayor">
+    </div>
+
+    <h1>Panel Técnico del Torneo</h1>
+    <p>
+      1) Grupos · 2) Partidos + tabla automática · 3) Cuadro final (cuartos, semis, final) · 4) Temporizadores por cancha.
+      <span class="muted">(Además: temporizador de 25:00 por partido)</span>
+    </p>
+
+    <!-- 1. GRUPOS -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>1 · Grupos &amp; Parejas</h2>
+          <small>8 parejas · 2 grupos · 3 canchas (Cancha 3 rotativa)</small>
+        </div>
+        <div class="pill">Puntaje: 2 pts por victoria · Clasifican 3 por grupo</div>
+      </div>
+
+      
+<div class="groups-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
+  <div class="group-card">
+    <div class="group-header">
+      <span class="group-label a">Grupo A</span>
+      <span class="group-cancha">Cancha A</span>
+    </div>
+    <ul class="team-list">
+      <li><span>Nacho – Partner</span><span class="tag">A1</span></li>
+      <li><span>William – Michell</span><span class="tag">A2</span></li>
+      <li><span>Hanz – Paul</span><span class="tag">A3</span></li>
+      <li><span>Alexis – Matías</span><span class="tag">A4</span></li>
+    </ul>
+  </div>
+
+  <div class="group-card">
+    <div class="group-header">
+      <span class="group-label b">Grupo B</span>
+      <span class="group-cancha">Cancha B</span>
+    </div>
+    <ul class="team-list">
+      <li><span>Camilo – Mati</span><span class="tag">B1</span></li>
+      <li><span>Javi – Partner</span><span class="tag">B2</span></li>
+      <li><span>Esteban – Partner</span><span class="tag">B3</span></li>
+      <li><span>Isac – Daniel</span><span class="tag">B4</span></li>
+    </ul>
+  </div>
+</div>
+
+    </div>
+
+    <!-- FIXTURE POR BLOQUES (con descansos) -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Fixture por Bloques</h2>
+          <small>Cancha 3 alterna A/B. Abajo se muestra quién descansa por bloque.</small>
+        </div>
+      </div>
+      <div class="bracket-grid">
+        
+  <div class="bracket-block">
+    <h3>Bloque 1 (Cancha 3 = A)</h3>
+    <div class="match-row">
+      <div class="match-teams">
+        <div class="team-line"><span class="team-name">Cancha 1</span><span class="team-name">Nacho – Partner vs Alexis – Matías</span></div>
+        <div class="team-line"><span class="team-name">Cancha 2</span><span class="team-name">Camilo – Mati vs Isac – Daniel</span></div>
+        <div class="team-line"><span class="team-name">Cancha 3</span><span class="team-name">William – Michell vs Hanz – Paul</span></div>
+      </div>
+    </div>
+    <p class="muted"><span class="highlight">Descansan:</span> Javi – Partner | Esteban – Partner</p>
+  </div>
+
+
+  <div class="bracket-block">
+    <h3>Bloque 2 (Cancha 3 = B)</h3>
+    <div class="match-row">
+      <div class="match-teams">
+        <div class="team-line"><span class="team-name">Cancha 1</span><span class="team-name">Nacho – Partner vs Hanz – Paul</span></div>
+        <div class="team-line"><span class="team-name">Cancha 2</span><span class="team-name">Camilo – Mati vs Esteban – Partner</span></div>
+        <div class="team-line"><span class="team-name">Cancha 3</span><span class="team-name">Javi – Partner vs Isac – Daniel</span></div>
+      </div>
+    </div>
+    <p class="muted"><span class="highlight">Descansan:</span> William – Michell | Alexis – Matías</p>
+  </div>
+
+
+  <div class="bracket-block">
+    <h3>Bloque 3 (Cancha 3 = A)</h3>
+    <div class="match-row">
+      <div class="match-teams">
+        <div class="team-line"><span class="team-name">Cancha 1</span><span class="team-name">Nacho – Partner vs William – Michell</span></div>
+        <div class="team-line"><span class="team-name">Cancha 2</span><span class="team-name">Javi – Partner vs Esteban – Partner</span></div>
+        <div class="team-line"><span class="team-name">Cancha 3</span><span class="team-name">Hanz – Paul vs Alexis – Matías</span></div>
+      </div>
+    </div>
+    <p class="muted"><span class="highlight">Descansan:</span> Camilo – Mati | Isac – Daniel</p>
+  </div>
+
+
+  <div class="bracket-block">
+    <h3>Bloque 4 (Cancha 3 = B)</h3>
+    <div class="match-row">
+      <div class="match-teams">
+        <div class="team-line"><span class="team-name">Cancha 1</span><span class="team-name">William – Michell vs Alexis – Matías</span></div>
+        <div class="team-line"><span class="team-name">Cancha 2</span><span class="team-name">Camilo – Mati vs Javi – Partner</span></div>
+        <div class="team-line"><span class="team-name">Cancha 3</span><span class="team-name">Esteban – Partner vs Isac – Daniel</span></div>
+      </div>
+    </div>
+    <p class="muted"><span class="highlight">Descansan:</span> Nacho – Partner | Hanz – Paul</p>
+  </div>
+
+      </div>
+      <p class="muted">* Este fixture es guía de rotación. Los resultados se ingresan en la sección de Partidos.</p>
+    </div>
+
+    <!-- 2 + 3 -->
+    <div class="layout-grid">
+      <!-- 2. PARTIDOS GRUPOS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>2 · Partidos – Fase de Grupos</h2>
+            <small>Ingresa juegos (sin empates). La tabla ordena por PTS (2 por victoria).</small>
+          </div>
+          <div class="pill">Cada partido: ⏱ 25:00</div>
+        </div>
+
+        
+        <div class="section-title"><span>Grupo A</span> · Cancha A</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th class="label">Partidos</th>
+                <th>Pareja 1</th>
+                <th>G1</th>
+                <th>G2</th>
+                <th>Pareja 2</th>
+                <th class="time-col">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr data-match-id="GM_A1">
+                <td class="label">Partido</td>
+                <td class="label">Nacho – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="A1" data-match="GM_A1"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A4" data-match="GM_A1"></td>
+                <td class="label">Alexis – Matías</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A1">
+                    <span class="time-pill" id="tm-GM_A1">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A1" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A1" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A1" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_A2">
+                <td class="label">Partido</td>
+                <td class="label">William – Michell</td>
+                <td><input class="score-input" type="number" min="0" data-team="A2" data-match="GM_A2"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A3" data-match="GM_A2"></td>
+                <td class="label">Hanz – Paul</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A2">
+                    <span class="time-pill" id="tm-GM_A2">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A2" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A2" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A2" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_A3">
+                <td class="label">Partido</td>
+                <td class="label">Nacho – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="A1" data-match="GM_A3"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A3" data-match="GM_A3"></td>
+                <td class="label">Hanz – Paul</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A3">
+                    <span class="time-pill" id="tm-GM_A3">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A3" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A3" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A3" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_A4">
+                <td class="label">Partido</td>
+                <td class="label">William – Michell</td>
+                <td><input class="score-input" type="number" min="0" data-team="A2" data-match="GM_A4"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A4" data-match="GM_A4"></td>
+                <td class="label">Alexis – Matías</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A4">
+                    <span class="time-pill" id="tm-GM_A4">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A4" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A4" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A4" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_A5">
+                <td class="label">Partido</td>
+                <td class="label">Nacho – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="A1" data-match="GM_A5"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A2" data-match="GM_A5"></td>
+                <td class="label">William – Michell</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A5">
+                    <span class="time-pill" id="tm-GM_A5">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A5" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A5" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A5" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_A6">
+                <td class="label">Partido</td>
+                <td class="label">Hanz – Paul</td>
+                <td><input class="score-input" type="number" min="0" data-team="A3" data-match="GM_A6"></td>
+                <td><input class="score-input" type="number" min="0" data-team="A4" data-match="GM_A6"></td>
+                <td class="label">Alexis – Matías</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_A6">
+                    <span class="time-pill" id="tm-GM_A6">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_A6" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_A6" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_A6" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+            </tbody>
+          </table>
+        </div>
+    
+        <div class="section-title"><span>Grupo B</span> · Cancha B</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th class="label">Partidos</th>
+                <th>Pareja 1</th>
+                <th>G1</th>
+                <th>G2</th>
+                <th>Pareja 2</th>
+                <th class="time-col">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr data-match-id="GM_B1">
+                <td class="label">Partido</td>
+                <td class="label">Camilo – Mati</td>
+                <td><input class="score-input" type="number" min="0" data-team="B1" data-match="GM_B1"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B4" data-match="GM_B1"></td>
+                <td class="label">Isac – Daniel</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B1">
+                    <span class="time-pill" id="tm-GM_B1">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B1" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B1" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B1" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_B2">
+                <td class="label">Partido</td>
+                <td class="label">Javi – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="B2" data-match="GM_B2"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B3" data-match="GM_B2"></td>
+                <td class="label">Esteban – Partner</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B2">
+                    <span class="time-pill" id="tm-GM_B2">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B2" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B2" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B2" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_B3">
+                <td class="label">Partido</td>
+                <td class="label">Camilo – Mati</td>
+                <td><input class="score-input" type="number" min="0" data-team="B1" data-match="GM_B3"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B3" data-match="GM_B3"></td>
+                <td class="label">Esteban – Partner</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B3">
+                    <span class="time-pill" id="tm-GM_B3">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B3" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B3" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B3" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_B4">
+                <td class="label">Partido</td>
+                <td class="label">Javi – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="B2" data-match="GM_B4"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B4" data-match="GM_B4"></td>
+                <td class="label">Isac – Daniel</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B4">
+                    <span class="time-pill" id="tm-GM_B4">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B4" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B4" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B4" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_B5">
+                <td class="label">Partido</td>
+                <td class="label">Camilo – Mati</td>
+                <td><input class="score-input" type="number" min="0" data-team="B1" data-match="GM_B5"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B2" data-match="GM_B5"></td>
+                <td class="label">Javi – Partner</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B5">
+                    <span class="time-pill" id="tm-GM_B5">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B5" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B5" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B5" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+              <tr data-match-id="GM_B6">
+                <td class="label">Partido</td>
+                <td class="label">Esteban – Partner</td>
+                <td><input class="score-input" type="number" min="0" data-team="B3" data-match="GM_B6"></td>
+                <td><input class="score-input" type="number" min="0" data-team="B4" data-match="GM_B6"></td>
+                <td class="label">Isac – Daniel</td>
+                <td class="time-cell">
+                  <div class="match-time" data-match-timer="GM_B6">
+                    <span class="time-pill" id="tm-GM_B6">25:00</span>
+                    <button class="icon-btn play"  data-timer-id="GM_B6" data-timer-action="start" title="Iniciar">▶</button>
+                    <button class="icon-btn pause" data-timer-id="GM_B6" data-timer-action="pause" title="Pausar">⏸</button>
+                    <button class="icon-btn reset" data-timer-id="GM_B6" data-timer-action="reset" title="Reiniciar">↻</button>
+                  </div>
+                </td>
+              </tr>
+        
+            </tbody>
+          </table>
+        </div>
+    
+
+        <p class="muted">* Clasifican 1°, 2° y 3° de cada grupo (6 parejas). El campeón se define en llaves.</p>
+      </div>
+
+      <!-- 3. TABLAS + CUADRO FINAL -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>3 · Clasificación &amp; Cuadro Final</h2>
+            <small>Se actualiza automáticamente con los resultados.</small>
+          </div>
+          <button class="primary" id="recalcBtn">Recalcular todo</button>
+        </div>
+
+        <div class="standings-grid">
+          <div>
+            <div class="standings-title"><span class="group-label a">Grupo A</span> · Tabla</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th class="label">Pareja</th><th>PJ</th><th>PG</th><th>PP</th><th>PTS</th><th>GF</th><th>GC</th><th>Dif</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-A"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="standings-title"><span class="group-label b">Grupo B</span> · Tabla</div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th class="label">Pareja</th><th>PJ</th><th>PG</th><th>PP</th><th>PTS</th><th>GF</th><th>GC</th><th>Dif</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-B"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="bracket-grid">
+          <div class="bracket-block">
+            <h3>Cuartos de final (6 clasificados)</h3>
+            <p class="muted">
+              Clasifican <span class="highlight">1°, 2° y 3°</span> de cada grupo (6 parejas).<br>
+              Se juegan 3 cuartos: (1A vs 3B), (1B vs 3A), (2A vs 2B).<br>
+              Pasan a semis: <span class="highlight">3 ganadores + mejor perdedor</span>.
+            </p>
+
+            <div class="match-row" data-qf="QF1">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="qf1-team1">1° Grupo A</span></div>
+                <div class="team-line"><span class="team-name" id="qf1-team2">3° Grupo B</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-qf="QF1" data-role="t1">
+                <input class="score-input" type="number" min="0" data-qf="QF1" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="QF1">
+                <span class="time-pill" id="tm-QF1">25:00</span>
+                <button class="icon-btn play"  data-timer-id="QF1" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="QF1" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="QF1" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-qf="QF2">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="qf2-team1">1° Grupo B</span></div>
+                <div class="team-line"><span class="team-name" id="qf2-team2">3° Grupo A</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-qf="QF2" data-role="t1">
+                <input class="score-input" type="number" min="0" data-qf="QF2" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="QF2">
+                <span class="time-pill" id="tm-QF2">25:00</span>
+                <button class="icon-btn play"  data-timer-id="QF2" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="QF2" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="QF2" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-qf="QF3">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="qf3-team1">2° Grupo A</span></div>
+                <div class="team-line"><span class="team-name" id="qf3-team2">2° Grupo B</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-qf="QF3" data-role="t1">
+                <input class="score-input" type="number" min="0" data-qf="QF3" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="QF3">
+                <span class="time-pill" id="tm-QF3">25:00</span>
+                <button class="icon-btn play"  data-timer-id="QF3" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="QF3" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="QF3" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <p class="muted">
+              * El "mejor perdedor" se calcula por <span class="highlight">juegos anotados</span> y luego <span class="highlight">diferencia</span>.
+            </p>
+          </div>
+
+          <div class="bracket-block">
+            <h3>Semifinales &amp; Final</h3>
+            <p class="muted">Se completan automáticamente con los resultados.</p>
+
+            <div class="section-title" style="margin-top:4px;">Semifinales</div>
+
+            <div class="match-row" data-sf="SF1">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="sf1-team1">Ganador Cuartos 1</span></div>
+                <div class="team-line"><span class="team-name" id="sf1-team2">Ganador Cuartos 2</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-sf="SF1" data-role="t1">
+                <input class="score-input" type="number" min="0" data-sf="SF1" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="SF1">
+                <span class="time-pill" id="tm-SF1">25:00</span>
+                <button class="icon-btn play"  data-timer-id="SF1" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="SF1" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="SF1" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <div class="match-row" data-sf="SF2">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="sf2-team1">Ganador Cuartos 3</span></div>
+                <div class="team-line"><span class="team-name" id="sf2-team2">Mejor perdedor</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-sf="SF2" data-role="t1">
+                <input class="score-input" type="number" min="0" data-sf="SF2" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="SF2">
+                <span class="time-pill" id="tm-SF2">25:00</span>
+                <button class="icon-btn play"  data-timer-id="SF2" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="SF2" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="SF2" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <div class="section-title" style="margin-top:6px;">Final</div>
+
+            <div class="match-row" data-final="F1">
+              <div class="match-teams">
+                <div class="team-line"><span class="team-name" id="f-team1">Ganador Semi 1</span></div>
+                <div class="team-line"><span class="team-name" id="f-team2">Ganador Semi 2</span></div>
+              </div>
+              <div class="scores-inline">
+                <span class="label-small">Juegos</span>
+                <input class="score-input" type="number" min="0" data-final="F1" data-role="t1">
+                <input class="score-input" type="number" min="0" data-final="F1" data-role="t2">
+              </div>
+              <div class="match-time" data-match-timer="F1">
+                <span class="time-pill" id="tm-F1">25:00</span>
+                <button class="icon-btn play"  data-timer-id="F1" data-timer-action="start" title="Iniciar">▶</button>
+                <button class="icon-btn pause" data-timer-id="F1" data-timer-action="pause" title="Pausar">⏸</button>
+                <button class="icon-btn reset" data-timer-id="F1" data-timer-action="reset" title="Reiniciar">↻</button>
+              </div>
+            </div>
+
+            <div class="champion-box">
+              🏆 Campeones del torneo:<br>
+              <span class="champion-name" id="champion-name">A la espera de resultados...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TEMPORIZADORES POR CANCHA -->
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>4 · Temporizadores por Cancha</h2>
+          <small>Bloques de 25 minutos · Control desde la mesa.</small>
+        </div>
+      </div>
+      <div class="timers-grid">
+        <div class="timer-card">
+          <div class="timer-title">Cancha A</div>
+          <div class="timer-display" id="timerA">25:00</div>
+          <div class="timer-buttons">
+            <button class="primary" data-timer="A" data-action="start">Iniciar</button>
+            <button data-timer="A" data-action="pause">Pausar</button>
+            <button class="danger" data-timer="A" data-action="reset">Reiniciar</button>
+          </div>
+        </div>
+        <div class="timer-card">
+          <div class="timer-title">Cancha B</div>
+          <div class="timer-display" id="timerB">25:00</div>
+          <div class="timer-buttons">
+            <button class="primary" data-timer="B" data-action="start">Iniciar</button>
+            <button data-timer="B" data-action="pause">Pausar</button>
+            <button class="danger" data-timer="B" data-action="reset">Reiniciar</button>
+          </div>
+        </div>
+        <div class="timer-card">
+          <div class="timer-title">Cancha C</div>
+          <div class="timer-display" id="timerC">25:00</div>
+          <div class="timer-buttons">
+            <button class="primary" data-timer="C" data-action="start">Iniciar</button>
+            <button data-timer="C" data-action="pause">Pausar</button>
+            <button class="danger" data-timer="C" data-action="reset">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:8px;">
+        * Los temporizadores por cancha son independientes. Úsalos si prefieres controlar por bloque.
+      </p>
+    </div>
+
+    <div class="footer-note">
+      Panel técnico generado para Pádel Casa Mayor – adaptable para futuros torneos.
+    </div>
+  </div>
+
+  <script>
+    // ==========================
+    // Datos base de parejas (2 grupos)
+    // ==========================
+    const teams = {
+  A1: { id: 'A1', name: 'Nacho – Partner', group: 'A' },
+  A2: { id: 'A2', name: 'William – Michell', group: 'A' },
+  A3: { id: 'A3', name: 'Hanz – Paul', group: 'A' },
+  A4: { id: 'A4', name: 'Alexis – Matías', group: 'A' },
+  B1: { id: 'B1', name: 'Camilo – Mati', group: 'B' },
+  B2: { id: 'B2', name: 'Javi – Partner', group: 'B' },
+  B3: { id: 'B3', name: 'Esteban – Partner', group: 'B' },
+  B4: { id: 'B4', name: 'Isac – Daniel', group: 'B' }
+};
+
+    // Partidos de fase de grupos
+    const groupMatches = [
+  { id: 'GM_A1', group: 'A', t1: 'A1', t2: 'A4' },
+  { id: 'GM_A2', group: 'A', t1: 'A2', t2: 'A3' },
+  { id: 'GM_A3', group: 'A', t1: 'A1', t2: 'A3' },
+  { id: 'GM_A4', group: 'A', t1: 'A2', t2: 'A4' },
+  { id: 'GM_A5', group: 'A', t1: 'A1', t2: 'A2' },
+  { id: 'GM_A6', group: 'A', t1: 'A3', t2: 'A4' },
+  { id: 'GM_B1', group: 'B', t1: 'B1', t2: 'B4' },
+  { id: 'GM_B2', group: 'B', t1: 'B2', t2: 'B3' },
+  { id: 'GM_B3', group: 'B', t1: 'B1', t2: 'B3' },
+  { id: 'GM_B4', group: 'B', t1: 'B2', t2: 'B4' },
+  { id: 'GM_B5', group: 'B', t1: 'B1', t2: 'B2' },
+  { id: 'GM_B6', group: 'B', t1: 'B3', t2: 'B4' }
+];
+
+    // Clasificados: 1A,2A,3A,1B,2B,3B
+    const qualifiers = {};
+
+    const bracketTeams = {
+      QF1: { t1: null, t2: null },
+      QF2: { t1: null, t2: null },
+      QF3: { t1: null, t2: null },
+      SF1: { t1: null, t2: null },
+      SF2: { t1: null, t2: null },
+      F1:  { t1: null, t2: null }
+    };
+
+    const bracketResults = {
+      QF1: null,
+      QF2: null,
+      QF3: null,
+      SF1: null,
+      SF2: null,
+      F1:  null
+    };
+
+    function parseScoreInput(input) {
+      const val = (input.value || '').trim();
+      if (val === '') return null;
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0 ? num : null;
+    }
+
+    // ==========================
+    // Recalcular tabla de grupos (2 pts por victoria)
+    // ==========================
+    function recalcStandings() {
+      const stats = {};
+      Object.values(teams).forEach(t => {
+        stats[t.id] = {
+          id: t.id,
+          name: t.name,
+          group: t.group,
+          played: 0,
+          won: 0,
+          lost: 0,
+          points: 0,
+          gf: 0,
+          ga: 0,
+          diff: 0
+        };
+      });
+
+      groupMatches.forEach(match => {
+        const inputs = document.querySelectorAll(
+          'input.score-input[data-match="' + match.id + '"]'
+        );
+        if (inputs.length !== 2) return;
+
+        const score1 = parseScoreInput(inputs[0]);
+        const score2 = parseScoreInput(inputs[1]);
+        if (score1 === null || score2 === null) return;
+
+        const t1 = match.t1;
+        const t2 = match.t2;
+
+        stats[t1].played++;
+        stats[t2].played++;
+        stats[t1].gf += score1;
+        stats[t1].ga += score2;
+        stats[t2].gf += score2;
+        stats[t2].ga += score1;
+
+        if (score1 > score2) {
+          stats[t1].won++;
+          stats[t2].lost++;
+          stats[t1].points += 2;
+        } else if (score2 > score1) {
+          stats[t2].won++;
+          stats[t1].lost++;
+          stats[t2].points += 2;
+        }
+      });
+
+      Object.values(stats).forEach(s => {
+        s.diff = s.gf - s.ga;
+      });
+
+      const groups = { A: [], B: [] };
+      Object.values(stats).forEach(s => {
+        groups[s.group].push(s);
+      });
+
+      // Orden: PTS, luego DIF, luego GF
+      ['A','B'].forEach(g => {
+        groups[g].sort((a,b) => {
+          if (b.points !== a.points) return b.points - a.points;
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          if (b.gf !== a.gf) return b.gf - a.gf;
+          return a.name.localeCompare(b.name);
+        });
+      });
+
+      const tbodyA = document.getElementById('standings-A');
+      const tbodyB = document.getElementById('standings-B');
+      tbodyA.innerHTML = '';
+      tbodyB.innerHTML = '';
+
+      function renderBody(groupId, tbody) {
+        groups[groupId].forEach((s, idx) => {
+          const tr = document.createElement('tr');
+          // Resaltar 1°, 2° y 3°
+          if (idx <= 2) {
+            tr.style.background = 'rgba(0,200,83,' + (idx === 0 ? '0.22' : (idx === 1 ? '0.14' : '0.10')) + ')';
+          }
+          tr.innerHTML = `
+            <td>${idx+1}</td>
+            <td class="label">${s.name}</td>
+            <td>${s.played}</td>
+            <td>${s.won}</td>
+            <td>${s.lost}</td>
+            <td><b>${s.points}</b></td>
+            <td>${s.gf}</td>
+            <td>${s.ga}</td>
+            <td>${s.diff}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderBody('A', tbodyA);
+      renderBody('B', tbodyB);
+
+      // Guardar los que pasan: 1°,2°,3° de cada grupo
+      qualifiers['1A'] = groups['A'][0] ? groups['A'][0].id : null;
+      qualifiers['2A'] = groups['A'][1] ? groups['A'][1].id : null;
+      qualifiers['3A'] = groups['A'][2] ? groups['A'][2].id : null;
+
+      qualifiers['1B'] = groups['B'][0] ? groups['B'][0].id : null;
+      qualifiers['2B'] = groups['B'][1] ? groups['B'][1].id : null;
+      qualifiers['3B'] = groups['B'][2] ? groups['B'][2].id : null;
+
+      updateQuarterLabels();
+    }
+
+    // ==========================
+    // Pasar clasificados a cuartos (6 equipos)
+    // ==========================
+    function updateQuarterLabels() {
+      const mapping = [
+        // (1A vs 3B), (1B vs 3A), (2A vs 2B)
+        { qf: 'QF1', t1Slot: '1A', t2Slot: '3B', el1: 'qf1-team1', el2: 'qf1-team2' },
+        { qf: 'QF2', t1Slot: '1B', t2Slot: '3A', el1: 'qf2-team1', el2: 'qf2-team2' },
+        { qf: 'QF3', t1Slot: '2A', t2Slot: '2B', el1: 'qf3-team1', el2: 'qf3-team2' }
+      ];
+
+      mapping.forEach(m => {
+        const t1Id = qualifiers[m.t1Slot];
+        const t2Id = qualifiers[m.t2Slot];
+        const el1 = document.getElementById(m.el1);
+        const el2 = document.getElementById(m.el2);
+
+        el1.textContent = (t1Id && teams[t1Id]) ? teams[t1Id].name : m.t1Slot;
+        el2.textContent = (t2Id && teams[t2Id]) ? teams[t2Id].name : m.t2Slot;
+
+        bracketTeams[m.qf].t1 = t1Id || null;
+        bracketTeams[m.qf].t2 = t2Id || null;
+      });
+
+      recalcBracketFromInputs();
+    }
+
+    // ==========================
+    // Cuartos -> semis (3 ganadores + mejor perdedor)
+    // ==========================
+    function recalcBracketFromInputs() {
+      const qfIds = ['QF1','QF2','QF3'];
+      const bestLosers = [];
+
+      qfIds.forEach(qf => {
+        const t1Id = bracketTeams[qf].t1;
+        const t2Id = bracketTeams[qf].t2;
+        const inputs = document.querySelectorAll('input.score-input[data-qf="' + qf + '"]');
+        if (!t1Id || !t2Id || inputs.length !== 2) {
+          bracketResults[qf] = null;
+          return;
+        }
+
+        const s1 = parseScoreInput(inputs[0]);
+        const s2 = parseScoreInput(inputs[1]);
+        if (s1 === null || s2 === null) {
+          bracketResults[qf] = null;
+          return;
+        }
+
+        let winnerId, loserId, winnerScore, loserScore;
+        if (s1 > s2) {
+          winnerId = t1Id; loserId = t2Id; winnerScore = s1; loserScore = s2;
+        } else if (s2 > s1) {
+          winnerId = t2Id; loserId = t1Id; winnerScore = s2; loserScore = s1;
+        } else {
+          winnerId = t1Id; loserId = t2Id; winnerScore = s1; loserScore = s2;
+        }
+
+        bracketResults[qf] = { winnerId, loserId, winnerScore, loserScore };
+
+        bestLosers.push({
+          teamId: loserId,
+          scored: loserScore,
+          diff: loserScore - winnerScore
+        });
+      });
+
+      let sf1_t1 = bracketResults['QF1'] ? bracketResults['QF1'].winnerId : null;
+      let sf1_t2 = bracketResults['QF2'] ? bracketResults['QF2'].winnerId : null;
+      let sf2_t1 = bracketResults['QF3'] ? bracketResults['QF3'].winnerId : null;
+
+      // Mejor perdedor
+      let bestLoserId = null;
+      if (bestLosers.length > 0) {
+        bestLosers.sort((a,b) => {
+          if (b.scored !== a.scored) return b.scored - a.scored;
+          return b.diff - a.diff;
+        });
+        bestLoserId = bestLosers[0].teamId;
+      }
+
+      bracketTeams.SF1.t1 = sf1_t1;
+      bracketTeams.SF1.t2 = sf1_t2;
+      bracketTeams.SF2.t1 = sf2_t1;
+      bracketTeams.SF2.t2 = bestLoserId;
+
+      document.getElementById('sf1-team1').textContent =
+        (sf1_t1 && teams[sf1_t1]) ? teams[sf1_t1].name : 'Ganador Cuartos 1';
+      document.getElementById('sf1-team2').textContent =
+        (sf1_t2 && teams[sf1_t2]) ? teams[sf1_t2].name : 'Ganador Cuartos 2';
+      document.getElementById('sf2-team1').textContent =
+        (sf2_t1 && teams[sf2_t1]) ? teams[sf2_t1].name : 'Ganador Cuartos 3';
+      document.getElementById('sf2-team2').textContent =
+        (bestLoserId && teams[bestLoserId]) ? teams[bestLoserId].name : 'Mejor perdedor';
+
+      recalcSemisAndFinal();
+    }
+
+    // ==========================
+    // Semis -> final -> campeón
+    // ==========================
+    function recalcSemisAndFinal() {
+      bracketResults['SF1'] = null;
+      bracketResults['SF2'] = null;
+      bracketResults['F1']  = null;
+
+      ['SF1','SF2'].forEach(sf => {
+        const t1Id = bracketTeams[sf].t1;
+        const t2Id = bracketTeams[sf].t2;
+        const inputs = document.querySelectorAll('input.score-input[data-sf="' + sf + '"]');
+        if (!t1Id || !t2Id || inputs.length !== 2) return;
+
+        const s1 = parseScoreInput(inputs[0]);
+        const s2 = parseScoreInput(inputs[1]);
+        if (s1 === null || s2 === null) return;
+
+        let winnerId, loserId;
+        if (s1 > s2) { winnerId = t1Id; loserId = t2Id; }
+        else if (s2 > s1) { winnerId = t2Id; loserId = t1Id; }
+        else { winnerId = t1Id; loserId = t2Id; }
+
+        bracketResults[sf] = {
+          winnerId,
+          loserId,
+          winnerScore: Math.max(s1, s2),
+          loserScore: Math.min(s1, s2)
+        };
+      });
+
+      let f_t1 = bracketResults['SF1'] ? bracketResults['SF1'].winnerId : null;
+      let f_t2 = bracketResults['SF2'] ? bracketResults['SF2'].winnerId : null;
+      bracketTeams.F1.t1 = f_t1;
+      bracketTeams.F1.t2 = f_t2;
+
+      document.getElementById('f-team1').textContent =
+        (f_t1 && teams[f_t1]) ? teams[f_t1].name : 'Ganador Semi 1';
+      document.getElementById('f-team2').textContent =
+        (f_t2 && teams[f_t2]) ? teams[f_t2].name : 'Ganador Semi 2';
+
+      const fInputs = document.querySelectorAll('input.score-input[data-final="F1"]');
+      const champEl = document.getElementById('champion-name');
+      champEl.textContent = 'A la espera de resultados...';
+
+      if (!f_t1 || !f_t2 || fInputs.length !== 2) return;
+      const s1 = parseScoreInput(fInputs[0]);
+      const s2 = parseScoreInput(fInputs[1]);
+      if (s1 === null || s2 === null) return;
+
+      let champId = (s1 > s2) ? f_t1 : (s2 > s1 ? f_t2 : f_t1);
+      if (champId && teams[champId]) champEl.textContent = teams[champId].name;
+    }
+
+    // Listeners para inputs
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el.classList.contains('score-input')) return;
+
+      if (el.dataset.match) recalcStandings();
+      if (el.dataset.qf) recalcBracketFromInputs();
+      if (el.dataset.sf) recalcSemisAndFinal();
+      if (el.dataset.final) recalcSemisAndFinal();
+    });
+
+    document.getElementById('recalcBtn').addEventListener('click', () => {
+      recalcStandings();
+      recalcBracketFromInputs();
+      recalcSemisAndFinal();
+    });
+
+    // ==========================
+    // Temporizadores por partido (25:00 cada uno)
+    // ==========================
+    const MATCH_TIME = 25 * 60;
+    const matchTimers = {}; // id -> {remaining, interval, running}
+
+    function fmt(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function getTimeEl(id) { return document.getElementById('tm-' + id); }
+
+    function ensureMatchTimer(id) {
+      if (matchTimers[id]) return matchTimers[id];
+      matchTimers[id] = { remaining: MATCH_TIME, interval: null, running: false };
+      const el = getTimeEl(id);
+      if (el) el.textContent = fmt(MATCH_TIME);
+      return matchTimers[id];
+    }
+
+    function updateMatchTimerUI(id) {
+      const t = ensureMatchTimer(id);
+      const el = getTimeEl(id);
+      if (!el) return;
+      el.textContent = fmt(Math.max(0, t.remaining));
+      el.classList.toggle('running', t.running);
+      el.classList.toggle('done', t.remaining <= 0);
+    }
+
+    function startMatchTimer(id) {
+      const t = ensureMatchTimer(id);
+      if (t.running) return;
+      t.running = true;
+      updateMatchTimerUI(id);
+
+      t.interval = setInterval(() => {
+        if (t.remaining > 0) {
+          t.remaining -= 1;
+          updateMatchTimerUI(id);
+        } else {
+          clearInterval(t.interval);
+          t.interval = null;
+          t.running = false;
+          updateMatchTimerUI(id);
+        }
+      }, 1000);
+    }
+
+    function pauseMatchTimer(id) {
+      const t = ensureMatchTimer(id);
+      if (!t.running) return;
+      t.running = false;
+      clearInterval(t.interval);
+      t.interval = null;
+      updateMatchTimerUI(id);
+    }
+
+    function resetMatchTimer(id) {
+      const t = ensureMatchTimer(id);
+      t.running = false;
+      clearInterval(t.interval);
+      t.interval = null;
+      t.remaining = MATCH_TIME;
+      updateMatchTimerUI(id);
+    }
+
+    // Init all match timers found in DOM
+    document.querySelectorAll('[data-match-timer]').forEach(node => {
+      const id = node.getAttribute('data-match-timer');
+      ensureMatchTimer(id);
+      updateMatchTimerUI(id);
+    });
+
+    // Delegación de clicks para los botones de timer por partido
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      const id = btn.dataset.timerId;
+      const action = btn.dataset.timerAction;
+      if (id && action) {
+        if (action === 'start') startMatchTimer(id);
+        if (action === 'pause') pauseMatchTimer(id);
+        if (action === 'reset') resetMatchTimer(id);
+      }
+    });
+
+    // ==========================
+    // Temporizadores por cancha (se mantienen)
+    // ==========================
+    function createCourtTimer(displayId) {
+      return {
+        remaining: MATCH_TIME,
+        interval: null,
+        running: false,
+        display: document.getElementById(displayId)
+      };
+    }
+
+    const courtTimers = {
+      A: createCourtTimer('timerA'),
+      B: createCourtTimer('timerB'),
+      C: createCourtTimer('timerC')
+    };
+
+    function updateCourtTimerDisplay(t) {
+      const mins = Math.floor(t.remaining / 60);
+      const secs = t.remaining % 60;
+      t.display.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      t.display.classList.toggle('running', t.running);
+      if (t.remaining <= 0) {
+        t.display.style.color = getComputedStyle(document.documentElement).getPropertyValue('--danger') || '#ff5252';
+      } else {
+        t.display.style.color = '';
+      }
+    }
+
+    function startCourtTimer(key) {
+      const t = courtTimers[key];
+      if (!t || t.running) return;
+      t.running = true;
+      updateCourtTimerDisplay(t);
+      t.interval = setInterval(() => {
+        if (t.remaining > 0) {
+          t.remaining -= 1;
+          updateCourtTimerDisplay(t);
+        } else {
+          clearInterval(t.interval);
+          t.interval = null;
+          t.running = false;
+          updateCourtTimerDisplay(t);
+        }
+      }, 1000);
+    }
+
+    function pauseCourtTimer(key) {
+      const t = courtTimers[key];
+      if (!t || !t.running) return;
+      t.running = false;
+      clearInterval(t.interval);
+      t.interval = null;
+      updateCourtTimerDisplay(t);
+    }
+
+    function resetCourtTimer(key) {
+      const t = courtTimers[key];
+      if (!t) return;
+      t.running = false;
+      clearInterval(t.interval);
+      t.interval = null;
+      t.remaining = MATCH_TIME;
+      updateCourtTimerDisplay(t);
+    }
+
+    Object.keys(courtTimers).forEach(k => updateCourtTimerDisplay(courtTimers[k]));
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn || !btn.dataset.timer || !btn.dataset.action) return;
+      const key = btn.dataset.timer;
+      const action = btn.dataset.action;
+      if (action === 'start') startCourtTimer(key);
+      if (action === 'pause') pauseCourtTimer(key);
+      if (action === 'reset') resetCourtTimer(key);
+    });
+
+    // Recalcular al cargar
+    recalcStandings();
+  </script>
+</body>
+</html>
